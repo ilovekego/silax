@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILAX Stream — Movies, Series, Anime, Novels & More</title>
+<meta name="description" content="SILAX Stream: discover movies, TV series, anime, novels, music and live channels. Trending rows, search, favourites and continue watching, built in Kenya by Vinnie Digital Hub.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="canonical" href="https://silax.sila-md.cv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SILAX Stream">
+<meta property="og:title" content="SILAX Stream — Movies, Series, Anime & More">
+<meta property="og:description" content="Stream discovery for movies, series, anime, sports, novels and music. Save favourites and pick up where you left off.">
+<meta property="og:url" content="https://silax.sila-md.cv/">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="https://i.ibb.co/PGT958sJ/sila.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SILAX Stream","url":"https://silax.sila-md.cv/","applicationCategory":"EntertainmentApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"KES"},"author":{"@type":"Organization","name":"Vinnie Digital Hub","url":"https://vinniedigitalhub.co.ke/"}}
+</script>
+<style>
+:root{--bg:#0B0B0D;--line:rgba(255,255,255,.09);--paper:#F4F4F0;--muted:#A1A1AA;--accent:#25D366;--red:#E50914}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--paper)}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
+.poster{aspect-ratio:2/3;object-fit:cover;width:100%;border-radius:14px;background:#18181B;transition:.3s}
+.card{min-width:150px;max-width:150px;cursor:pointer}
+@media(min-width:640px){.card{min-width:180px;max-width:180px}}
+.card:hover .poster{transform:scale(1.04);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.card:hover .card-title{color:var(--accent)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--muted);transition:.2s;white-space:nowrap}
+.chip:hover,.chip.active{color:#06130B;background:var(--accent);border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#06130B;font-weight:800;transition:.2s}
+.btn-primary:hover{background:#3be07a;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-weight:700;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-fade{background:linear-gradient(to top,var(--bg) 4%,rgba(11,11,13,.55) 45%,rgba(11,11,13,.15) 75%)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
+.skel{aspect-ratio:2/3;border-radius:14px;background:linear-gradient(110deg,#18181B 40%,#232326 50%,#18181B 60%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.rise,.skel{animation:none}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-black">
+
+<header id="topbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+  <div class="max-w-[1400px] mx-auto px-5 h-[68px] flex items-center gap-6">
+    <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="SILAX home">
+      <span class="grid size-[34px] place-items-center border-[1.5px] border-white/80 font-mono text-[14px] font-bold lowercase">sx</span>
+      <span class="display text-lg font-bold">SILA<span class="text-emerald-400">X</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-300" aria-label="Main">
+      <a href="#row-trending" class="hover:text-white">Trending</a>
+      <a href="#row-series" class="hover:text-white">Series</a>
+      <a href="#row-anime" class="hover:text-white">Anime</a>
+      <a href="#row-live" class="hover:text-white">Live TV</a>
+      <a href="#row-novels" class="hover:text-white">Novels</a>
+      <a href="#row-music" class="hover:text-white">Music</a>
+      <a href="#favourites" class="hover:text-white">My List</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="relative hidden sm:block">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm" aria-hidden="true"></i>
+        <input id="search" type="search" placeholder="Search movies, anime, novels..." aria-label="Search"
+          class="bg-black/60 border border-white/15 rounded-full pl-10 pr-4 py-2.5 text-sm w-56 focus:w-72 transition-all focus:outline-none focus:border-emerald-500">
+      </div>
+      <a href="https://sila-md.vinniedigitalhub.co.ke/" class="btn-primary rounded-full px-4 py-2 text-sm hidden md:block"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> SILA-MD Bot</a>
+    </div>
+  </div>
+</header>
+
+<section id="hero" class="relative h-[86vh] min-h-[540px] overflow-hidden">
+  <img id="hero-img" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70">
+  <div class="absolute inset-0 hero-fade"></div>
+  <div class="relative max-w-[1400px] mx-auto px-5 h-full flex flex-col justify-end pb-24">
+    <p class="rise font-mono text-xs tracking-[.25em] uppercase text-emerald-400"><i class="fa-solid fa-fire" aria-hidden="true"></i> <span id="hero-kicker">Trending now</span></p>
+    <h1 id="hero-title" class="rise display text-5xl sm:text-7xl font-bold leading-[1.02] mt-3 max-w-3xl">SILAX Stream</h1>
+    <p id="hero-meta" class="rise text-zinc-300 mt-3 font-medium"></p>
+    <p id="hero-desc" class="rise text-zinc-400 mt-2 max-w-xl line-clamp-3"></p>
+    <div class="rise flex flex-wrap gap-3 mt-7">
+      <button id="hero-play" class="btn-primary rounded-full px-7 py-3.5"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch trailer</button>
+      <button id="hero-info" class="btn-ghost rounded-full px-7 py-3.5"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> More info</button>
+      <button id="hero-fav" class="btn-ghost rounded-full px-5 py-3.5" aria-label="Add to My List"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+    </div>
+    <div id="hero-dots" class="flex gap-2 mt-10"></div>
+  </div>
+</section>
+
+<main class="relative max-w-[1400px] mx-auto px-5 -mt-14 pb-20 space-y-12">
+  <div class="flex gap-2 overflow-x-auto no-scrollbar py-1" id="chips">
+    <button class="chip active" data-go="row-trending"><i class="fa-solid fa-fire" aria-hidden="true"></i> Trending</button>
+    <button class="chip" data-go="row-series"><i class="fa-solid fa-tv" aria-hidden="true"></i> Series</button>
+    <button class="chip" data-go="row-anime"><i class="fa-solid fa-dragon" aria-hidden="true"></i> Anime</button>
+    <button class="chip" data-go="row-live"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> Live TV</button>
+    <button class="chip" data-go="row-novels"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Novels</button>
+    <button class="chip" data-go="row-music"><i class="fa-solid fa-music" aria-hidden="true"></i> Music</button>
+    <button class="chip" data-go="favourites"><i class="fa-solid fa-heart" aria-hidden="true"></i> My List</button>
+  </div>
+
+  <section id="search-results" class="hidden">
+    <h2 class="display text-2xl font-bold">Results for <span id="search-term" class="text-emerald-400"></span></h2>
+    <div id="search-grid" class="flex flex-wrap gap-4 mt-5"></div>
+  </section>
+
+  <section id="continue" class="hidden">
+    <h2 class="display text-2xl font-bold"><i class="fa-solid fa-clock-rotate-left text-emerald-400" aria-hidden="true"></i> Continue watching</h2>
+    <div id="continue-row" class="flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2"></div>
+  </section>
+
+  <section id="row-trending"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-fire text-emerald-400" aria-hidden="true"></i> Trending this week</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="trending"></div></section>
+  <section id="row-series"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-tv text-emerald-400" aria-hidden="true"></i> Popular series</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="series"></div></section>
+  <section id="row-anime"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-dragon text-emerald-400" aria-hidden="true"></i> Top anime</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="anime"></div></section>
+
+  <section id="row-live">
+    <h2 class="display text-2xl font-bold"><i class="fa-solid fa-tower-broadcast text-emerald-400" aria-hidden="true"></i> Live TV</h2>
+    <div class="grid lg:grid-cols-3 gap-4 mt-5">
+      <div class="lg:col-span-2 rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video">
+        <video id="live-player" class="w-full h-full" controls playsinline poster=""></video>
+      </div>
+      <div id="channel-list" class="space-y-2"></div>
+    </div>
+    <p class="text-xs text-zinc-500 mt-3">Free public live streams. Kenyan channels open on their official sites.</p>
+  </section>
+
+  <section id="row-novels"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-book-open text-emerald-400" aria-hidden="true"></i> Novels to read</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="novels"></div></section>
+  <section id="row-music"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-music text-emerald-400" aria-hidden="true"></i> Music picks</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="music"></div></section>
+
+  <section id="favourites">
+    <h2 class="display text-2xl font-bold"><i class="fa-solid fa-heart text-emerald-400" aria-hidden="true"></i> My List</h2>
+    <div id="fav-row" class="flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2"></div>
+    <p id="fav-empty" class="text-zinc-500 mt-4">Nothing saved yet. Tap the plus on anything you like and it lands here.</p>
+  </section>
+</main>
+
+<footer class="border-t border-white/10">
+  <div class="max-w-[1400px] mx-auto px-5 py-10 grid sm:grid-cols-3 gap-8 text-sm text-zinc-500">
+    <div>
+      <div class="display text-lg font-bold text-white">SILA<span class="text-emerald-400">X</span> Stream</div>
+      <p class="mt-2">Movies, series, anime, novels, music and live TV discovery. Built in Kenya by <a class="text-zinc-200 font-semibold" href="https://vinniedigitalhub.co.ke/">Vinnie Digital Hub</a>.</p>
+    </div>
+    <div class="space-y-2">
+      <div class="font-bold text-zinc-200">Explore</div>
+      <a class="block hover:text-white" href="#row-trending">Trending</a>
+      <a class="block hover:text-white" href="#row-anime">Anime</a>
+      <a class="block hover:text-white" href="#row-live">Live TV</a>
+      <a class="block hover:text-white" href="#row-novels">Novels</a>
+    </div>
+    <div class="space-y-2">
+      <div class="font-bold text-zinc-200">SILA family</div>
+      <a class="block hover:text-white" href="https://sila-md.vinniedigitalhub.co.ke/">SILA-MD WhatsApp bot</a>
+      <a class="block hover:text-white" href="https://fork-checker.sila-md.cv/">Deployment guard</a>
+      <a class="block hover:text-white" href="https://github.com/ilovekego/sila-md">GitHub</a>
+      <a class="block hover:text-white" href="https://wa.me/254768666068">WhatsApp support</a>
+    </div>
+  </div>
+  <div class="max-w-[1400px] mx-auto px-5 pb-8 text-xs text-zinc-600">Catalogue data from TVMaze, Jikan and Open Library. Trailers play on YouTube. SILAX does not host copyrighted streams.</div>
+</footer>
+
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+  <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#141416] border border-white/10">
+    <button id="modal-close" class="absolute top-4 right-4 z-10 size-10 rounded-full bg-black/70 text-white" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <img id="modal-img" alt="" class="w-full h-64 sm:h-80 object-cover">
+    <div class="p-6 sm:p-8 -mt-16 relative">
+      <h3 id="modal-title" class="display text-3xl sm:text-4xl font-bold"></h3>
+      <p id="modal-meta" class="text-emerald-400 font-semibold mt-2 text-sm"></p>
+      <p id="modal-desc" class="text-zinc-400 mt-3 leading-relaxed"></p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <a id="modal-trailer" target="_blank" rel="noopener" class="btn-primary rounded-full px-6 py-3 cursor-pointer"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch trailer</a>
+        <button id="modal-fav" class="btn-ghost rounded-full px-6 py-3"><i class="fa-solid fa-plus" aria-hidden="true"></i> My List</button>
+        <a id="modal-source" target="_blank" rel="noopener" class="btn-ghost rounded-full px-6 py-3 cursor-pointer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Source</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let favs=store.get('silax-favs',[]), cont=store.get('silax-continue',[]);
+let heroItems=[], heroIdx=0, heroTimer=null, current=null;
+
+const strip=h=>(h||'').replace(/<[^>]+>/g,'');
+const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function card(item){
+  const el=document.createElement('article'); el.className='card shrink-0';
+  el.innerHTML=`<img class="poster" loading="lazy" alt="${esc(item.title)} poster" src="${esc(item.poster||'')}" onerror="this.src='https://i.ibb.co/PGT958sJ/sila.png'">
+    <div class="card-title font-semibold text-sm mt-2.5 leading-tight transition">${esc(item.title)}</div>
+    <div class="text-xs text-zinc-500 mt-1">${esc(item.meta||'')}</div>`;
+  el.onclick=()=>openModal(item);
+  return el;
+}
+function fillRow(name,items){
+  const row=document.querySelector(`[data-row="${name}"]`); row.innerHTML='';
+  items.forEach(i=>row.appendChild(card(i)));
+}
+function skeletons(){
+  $$('.row').forEach(r=>{r.innerHTML=Array(8).fill('<div class="shrink-0" style="min-width:150px"><div class="skel"></div></div>').join('')});
+}
+
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
+
+function showFromTVMaze(s){
+  return {id:'tv'+s.id,title:s.name,poster:s.image?.original||s.image?.medium||'',
+    backdrop:s.image?.original||'',meta:[s.premiered?.slice(0,4),s.rating?.average?'★ '+s.rating.average:'',s.genres?.[0]].filter(Boolean).join(' · '),
+    desc:strip(s.summary),source:s.url,kind:'Series'};
+}
+
+async function loadRows(){
+  skeletons();
+  try{
+    const [p1,p2]=await Promise.all([getJSON('https://api.tvmaze.com/shows?page=1'),getJSON('https://api.tvmaze.com/shows?page=2')]);
+    const shows=[...p1,...p2].filter(s=>s.image).sort((a,b)=>(b.rating?.average||0)-(a.rating?.average||0));
+    fillRow('trending',shows.slice(0,20).map(showFromTVMaze));
+    fillRow('series',shows.slice(20,40).map(showFromTVMaze));
+    heroItems=shows.slice(0,5).map(showFromTVMaze); setHero(0); startHero();
+  }catch(e){fillRow('trending',[]);fillRow('series',[])}
+  try{
+    const a=await getJSON('https://api.jikan.moe/v4/top/anime?limit=20');
+    fillRow('anime',a.data.map(x=>({id:'an'+x.mal_id,title:x.title_english||x.title,poster:x.images?.jpg?.large_image_url||'',
+      backdrop:x.images?.jpg?.large_image_url||'',meta:[x.year,x.score?'★ '+x.score:'',x.genres?.[0]?.name].filter(Boolean).join(' · '),
+      desc:x.synopsis||'',source:x.url,kind:'Anime'})));
+  }catch(e){fillRow('anime',[])}
+  try{
+    const n=await getJSON('https://openlibrary.org/subjects/fantasy.json?limit=20');
+    fillRow('novels',n.works.filter(w=>w.cover_id).map(w=>({id:'nv'+w.key,title:w.title,
+      poster:`https://covers.openlibrary.org/b/id/${w.cover_id}-L.jpg`,backdrop:`https://covers.openlibrary.org/b/id/${w.cover_id}-L.jpg`,
+      meta:[w.first_publish_year,w.authors?.[0]?.name].filter(Boolean).join(' · '),
+      desc:`A ${w.subject?.[0]||'fiction'} novel by ${w.authors?.map(a=>a.name).join(', ')||'unknown author'}.`,
+      source:'https://openlibrary.org'+w.key,kind:'Novel'})));
+  }catch(e){fillRow('novels',[])}
+  try{
+    const m=await getJSON('https://itunes.apple.com/search?term=afrobeats&media=music&limit=20');
+    fillRow('music',m.results.map(x=>({id:'mu'+x.trackId,title:x.trackName,poster:x.artworkUrl100?.replace('100x100','600x600')||'',
+      backdrop:x.artworkUrl100?.replace('100x100','600x600')||'',meta:x.artistName,desc:`${x.trackName} by ${x.artistName} · ${x.collectionName||''}`,
+      source:x.trackViewUrl,kind:'Music'})));
+  }catch(e){fillRow('music',[])}
+}
+
+function setHero(i){
+  if(!heroItems.length)return; heroIdx=i; const h=heroItems[i]; current=h;
+  $('#hero-img').src=h.backdrop||h.poster; $('#hero-title').textContent=h.title;
+  $('#hero-meta').textContent=h.meta; $('#hero-desc').textContent=h.desc||'';
+  $('#hero-dots').innerHTML=heroItems.map((_,j)=>`<button aria-label="Featured ${j+1}" data-dot="${j}" class="h-1.5 rounded-full transition-all ${j===i?'w-10 bg-emerald-400':'w-4 bg-white/30'}"></button>`).join('');
+  $$('#hero-dots [data-dot]').forEach(d=>d.onclick=()=>{setHero(+d.dataset.dot);startHero()});
+}
+function startHero(){clearInterval(heroTimer);heroTimer=setInterval(()=>setHero((heroIdx+1)%heroItems.length),7000)}
+$('#hero-info').onclick=()=>current&&openModal(current);
+$('#hero-play').onclick=()=>current&&playTrailer(current);
+$('#hero-fav').onclick=()=>current&&toggleFav(current);
+
+function playTrailer(item){
+  cont=[item,...cont.filter(c=>c.id!==item.id)].slice(0,12); store.set('silax-continue',cont); renderContinue();
+  window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener');
+}
+function toggleFav(item){
+  favs=favs.some(f=>f.id===item.id)?favs.filter(f=>f.id!==item.id):[item,...favs];
+  store.set('silax-favs',favs); renderFavs();
+}
+function renderFavs(){
+  const row=$('#fav-row'); row.innerHTML=''; favs.forEach(f=>row.appendChild(card(f)));
+  $('#fav-empty').style.display=favs.length?'none':'block';
+}
+function renderContinue(){
+  $('#continue').classList.toggle('hidden',!cont.length);
+  const row=$('#continue-row'); row.innerHTML=''; cont.forEach(c=>row.appendChild(card(c)));
+}
+
+function openModal(item){
+  current=item;
+  $('#modal-img').src=item.backdrop||item.poster;
+  $('#modal-title').textContent=item.title;
+  $('#modal-meta').textContent=[item.kind,item.meta].filter(Boolean).join(' · ');
+  $('#modal-desc').textContent=item.desc||'No synopsis available yet.';
+  $('#modal-source').href=item.source||'#';
+  $('#modal-trailer').onclick=e=>{e.preventDefault();playTrailer(item)};
+  $('#modal-fav').onclick=()=>toggleFav(item);
+  const m=$('#modal'); m.classList.remove('hidden'); m.classList.add('flex');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){const m=$('#modal');m.classList.add('hidden');m.classList.remove('flex');document.body.style.overflow=''}
+$('#modal-close').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+let searchTimer;
+$('#search').addEventListener('input',e=>{
+  clearTimeout(searchTimer); const q=e.target.value.trim();
+  if(q.length<2){$('#search-results').classList.add('hidden');return}
+  searchTimer=setTimeout(async()=>{
+    $('#search-term').textContent=q;
+    const grid=$('#search-grid'); grid.innerHTML='<p class="text-zinc-500">Searching...</p>';
+    $('#search-results').classList.remove('hidden');
+    try{
+      const [tv,an]=await Promise.allSettled([
+        getJSON('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)),
+        getJSON('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(q)+'&limit=8')]);
+      const items=[];
+      if(tv.status==='fulfilled')tv.value.forEach(r=>r.show.image&&items.push(showFromTVMaze(r.show)));
+      if(an.status==='fulfilled')an.value.data.forEach(x=>items.push({id:'an'+x.mal_id,title:x.title_english||x.title,
+        poster:x.images?.jpg?.large_image_url||'',backdrop:x.images?.jpg?.large_image_url||'',
+        meta:[x.year,x.score?'★ '+x.score:''].filter(Boolean).join(' · '),desc:x.synopsis||'',source:x.url,kind:'Anime'}));
+      grid.innerHTML=''; items.slice(0,18).forEach(i=>grid.appendChild(card(i)));
+      if(!items.length)grid.innerHTML='<p class="text-zinc-500">No results. Try another title.</p>';
+    }catch(err){grid.innerHTML='<p class="text-zinc-500">Search failed. Check your connection.</p>'}
+  },450);
+});
+
+const CHANNELS=[
+ {name:'Al Jazeera English',desc:'World news, live',icon:'fa-solid fa-globe',hls:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
+ {name:'DW English',desc:'News from Germany',icon:'fa-solid fa-newspaper',hls:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
+ {name:'France 24 English',desc:'International news',icon:'fa-solid fa-landmark',hls:'https://static.france24.com/live/F24_EN_HI_HLS/live_web.m3u8'},
+ {name:'Citizen TV Kenya',desc:'Opens official site',icon:'fa-solid fa-tv',link:'https://citizen.digital/tv'},
+ {name:'NTV Kenya',desc:'Opens official site',icon:'fa-solid fa-broadcast-tower',link:'https://ntvkenya.co.ke/live/'},
+];
+let hls=null;
+function playChannel(ch,btn){
+  $$('#channel-list button').forEach(b=>b.classList.remove('border-emerald-500','bg-emerald-500/10'));
+  btn.classList.add('border-emerald-500','bg-emerald-500/10');
+  if(ch.link){window.open(ch.link,'_blank','noopener');return}
+  const v=$('#live-player');
+  if(hls){hls.destroy();hls=null}
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=ch.hls}
+  else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(ch.hls);hls.attachMedia(v)}
+  v.play().catch(()=>{});
+}
+$('#channel-list').innerHTML=CHANNELS.map((c,i)=>`
+  <button data-ch="${i}" class="w-full text-left border border-white/10 rounded-2xl p-4 flex items-center gap-4 hover:border-emerald-500/60 transition bg-white/[.02]">
+    <i class="${c.icon} text-emerald-400 text-lg" aria-hidden="true"></i>
+    <span><span class="font-bold block">${c.name}</span><span class="text-zinc-500 text-sm">${c.desc}</span></span>
+    <i class="fa-solid fa-play ml-auto text-zinc-500" aria-hidden="true"></i>
+  </button>`).join('');
+$$('#channel-list [data-ch]').forEach(b=>b.onclick=()=>playChannel(CHANNELS[+b.dataset.ch],b));
+
+$$('#chips .chip').forEach(c=>c.onclick=()=>{
+  $$('#chips .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active');
+  document.getElementById(c.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'});
+});
+addEventListener('scroll',()=>{
+  const bar=$('#topbar');
+  bar.style.background=scrollY>40?'rgba(11,11,13,.88)':'transparent';
+  bar.style.backdropFilter=scrollY>40?'blur(14px)':'none';
+  bar.style.borderBottom=scrollY>40?'1px solid rgba(255,255,255,.08)':'none';
+});
+
+renderFavs(); renderContinue(); loadRows();
+</script>
+</body>
+</html>
