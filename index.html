@@ -86,7 +86,7 @@ h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
     <p id="hero-meta" class="rise text-zinc-300 mt-3 font-medium"></p>
     <p id="hero-desc" class="rise text-zinc-400 mt-2 max-w-xl line-clamp-3"></p>
     <div class="rise flex flex-wrap gap-3 mt-7">
-      <button id="hero-play" class="btn-primary rounded-full px-7 py-3.5"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch trailer</button>
+      <button id="hero-play" class="btn-primary rounded-full px-7 py-3.5"><i class="fa-solid fa-play" aria-hidden="true"></i> Play</button>
       <button id="hero-info" class="btn-ghost rounded-full px-7 py-3.5"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> More info</button>
       <button id="hero-fav" class="btn-ghost rounded-full px-5 py-3.5" aria-label="Add to My List"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
     </div>
@@ -173,11 +173,35 @@ h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
       <p id="modal-meta" class="text-emerald-400 font-semibold mt-2 text-sm"></p>
       <p id="modal-desc" class="text-zinc-400 mt-3 leading-relaxed"></p>
       <div class="flex flex-wrap gap-3 mt-6">
-        <a id="modal-trailer" target="_blank" rel="noopener" class="btn-primary rounded-full px-6 py-3 cursor-pointer"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch trailer</a>
+        <button id="modal-trailer" class="btn-primary rounded-full px-6 py-3"><i class="fa-solid fa-play" aria-hidden="true"></i> Play</button>
         <button id="modal-fav" class="btn-ghost rounded-full px-6 py-3"><i class="fa-solid fa-plus" aria-hidden="true"></i> My List</button>
         <a id="modal-source" target="_blank" rel="noopener" class="btn-ghost rounded-full px-6 py-3 cursor-pointer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Source</a>
       </div>
     </div>
+  </div>
+</div>
+
+
+<div id="player" class="fixed inset-0 z-[60] hidden flex-col bg-black">
+  <div class="flex items-center gap-4 px-5 h-16 shrink-0">
+    <button id="player-back" class="size-10 rounded-full bg-white/10 text-white" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+    <div class="min-w-0">
+      <div id="player-title" class="display font-bold truncate"></div>
+      <div id="player-sub" class="text-xs text-zinc-400 truncate"></div>
+    </div>
+    <span class="ml-auto font-mono text-xs tracking-[.25em] uppercase text-emerald-400 hidden sm:block">SILAX Player</span>
+  </div>
+  <div class="flex-1 min-h-0 grid lg:grid-cols-3">
+    <div class="lg:col-span-2 bg-black flex items-center justify-center min-h-[50vh]">
+      <div id="player-stage" class="w-full aspect-video max-h-full"></div>
+    </div>
+    <aside class="border-t lg:border-t-0 lg:border-l border-white/10 overflow-y-auto p-5 space-y-4 max-h-[40vh] lg:max-h-none">
+      <div>
+        <h3 class="display font-bold text-lg" id="player-side-title">Episodes</h3>
+        <p id="player-desc" class="text-sm text-zinc-400 mt-2 leading-relaxed"></p>
+      </div>
+      <div id="episode-list" class="space-y-2"></div>
+    </aside>
   </div>
 </div>
 
@@ -212,7 +236,7 @@ async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.
 function showFromTVMaze(s){
   return {id:'tv'+s.id,title:s.name,poster:s.image?.original||s.image?.medium||'',
     backdrop:s.image?.original||'',meta:[s.premiered?.slice(0,4),s.rating?.average?'★ '+s.rating.average:'',s.genres?.[0]].filter(Boolean).join(' · '),
-    desc:strip(s.summary),source:s.url,kind:'Series'};
+    desc:strip(s.summary),source:s.url,kind:'Series',tvmazeId:s.id};
 }
 
 async function loadRows(){
@@ -228,7 +252,7 @@ async function loadRows(){
     const a=await getJSON('https://api.jikan.moe/v4/top/anime?limit=20');
     fillRow('anime',a.data.map(x=>({id:'an'+x.mal_id,title:x.title_english||x.title,poster:x.images?.jpg?.large_image_url||'',
       backdrop:x.images?.jpg?.large_image_url||'',meta:[x.year,x.score?'★ '+x.score:'',x.genres?.[0]?.name].filter(Boolean).join(' · '),
-      desc:x.synopsis||'',source:x.url,kind:'Anime'})));
+      desc:x.synopsis||'',source:x.url,kind:'Anime',youtubeId:x.trailer?.youtube_id||null})));
   }catch(e){fillRow('anime',[])}
   try{
     const n=await getJSON('https://openlibrary.org/subjects/fantasy.json?limit=20');
@@ -242,7 +266,7 @@ async function loadRows(){
     const m=await getJSON('https://itunes.apple.com/search?term=afrobeats&media=music&limit=20');
     fillRow('music',m.results.map(x=>({id:'mu'+x.trackId,title:x.trackName,poster:x.artworkUrl100?.replace('100x100','600x600')||'',
       backdrop:x.artworkUrl100?.replace('100x100','600x600')||'',meta:x.artistName,desc:`${x.trackName} by ${x.artistName} · ${x.collectionName||''}`,
-      source:x.trackViewUrl,kind:'Music'})));
+      source:x.trackViewUrl,kind:'Music',preview:x.previewUrl||null})))
   }catch(e){fillRow('music',[])}
 }
 
@@ -255,7 +279,7 @@ function setHero(i){
 }
 function startHero(){clearInterval(heroTimer);heroTimer=setInterval(()=>setHero((heroIdx+1)%heroItems.length),7000)}
 $('#hero-info').onclick=()=>current&&openModal(current);
-$('#hero-play').onclick=()=>current&&playTrailer(current);
+$('#hero-play').onclick=()=>current&&openPlayer(current);
 $('#hero-fav').onclick=()=>current&&toggleFav(current);
 
 function playTrailer(item){
@@ -282,7 +306,7 @@ function openModal(item){
   $('#modal-meta').textContent=[item.kind,item.meta].filter(Boolean).join(' · ');
   $('#modal-desc').textContent=item.desc||'No synopsis available yet.';
   $('#modal-source').href=item.source||'#';
-  $('#modal-trailer').onclick=e=>{e.preventDefault();playTrailer(item)};
+  $('#modal-trailer').onclick=()=>openPlayer(item);
   $('#modal-fav').onclick=()=>toggleFav(item);
   const m=$('#modal'); m.classList.remove('hidden'); m.classList.add('flex');
   document.body.style.overflow='hidden';
@@ -308,7 +332,7 @@ $('#search').addEventListener('input',e=>{
       if(tv.status==='fulfilled')tv.value.forEach(r=>r.show.image&&items.push(showFromTVMaze(r.show)));
       if(an.status==='fulfilled')an.value.data.forEach(x=>items.push({id:'an'+x.mal_id,title:x.title_english||x.title,
         poster:x.images?.jpg?.large_image_url||'',backdrop:x.images?.jpg?.large_image_url||'',
-        meta:[x.year,x.score?'★ '+x.score:''].filter(Boolean).join(' · '),desc:x.synopsis||'',source:x.url,kind:'Anime'}));
+        meta:[x.year,x.score?'★ '+x.score:''].filter(Boolean).join(' · '),desc:x.synopsis||'',source:x.url,kind:'Anime',youtubeId:x.trailer?.youtube_id||null}));
       grid.innerHTML=''; items.slice(0,18).forEach(i=>grid.appendChild(card(i)));
       if(!items.length)grid.innerHTML='<p class="text-zinc-500">No results. Try another title.</p>';
     }catch(err){grid.innerHTML='<p class="text-zinc-500">Search failed. Check your connection.</p>'}
@@ -351,6 +375,64 @@ addEventListener('scroll',()=>{
   bar.style.backdropFilter=scrollY>40?'blur(14px)':'none';
   bar.style.borderBottom=scrollY>40?'1px solid rgba(255,255,255,.08)':'none';
 });
+
+
+function ytEmbed(id){return `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Player" frameborder="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}
+function ytSearch(q){return `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(q)}&autoplay=1" title="Player" frameborder="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}
+
+async function openPlayer(item){
+  current=item;
+  cont=[item,...cont.filter(c=>c.id!==item.id)].slice(0,12); store.set('silax-continue',cont); renderContinue();
+  closeModal();
+  const p=$('#player'); p.classList.remove('hidden'); p.classList.add('flex');
+  document.body.style.overflow='hidden';
+  $('#player-title').textContent=item.title;
+  $('#player-sub').textContent=[item.kind,item.meta].filter(Boolean).join(' · ');
+  $('#player-desc').textContent=item.desc||'';
+  const stage=$('#player-stage'), list=$('#episode-list');
+  list.innerHTML='';
+
+  if(item.kind==='Music'&&item.preview){
+    $('#player-side-title').textContent='Now playing';
+    stage.innerHTML=`<div class="w-full h-full grid place-items-center bg-[#101012] p-8 text-center">
+      <div><img src="${esc(item.poster)}" alt="" class="size-56 rounded-3xl mx-auto shadow-2xl">
+      <div class="display text-2xl font-bold mt-6">${esc(item.title)}</div>
+      <div class="text-zinc-400">${esc(item.meta||'')}</div>
+      <audio id="music-audio" class="mt-6 w-72 max-w-full" controls autoplay src="${esc(item.preview)}"></audio>
+      <p class="text-xs text-zinc-500 mt-3">30-second preview</p></div></div>`;
+    return;
+  }
+  if(item.youtubeId){ stage.innerHTML=ytEmbed(item.youtubeId); }
+  else{ stage.innerHTML=ytSearch(item.title+' official trailer'); }
+
+  if(item.kind==='Series'&&item.tvmazeId){
+    $('#player-side-title').textContent='Episodes';
+    list.innerHTML='<p class="text-sm text-zinc-500">Loading episodes...</p>';
+    try{
+      const eps=await getJSON(`https://api.tvmaze.com/shows/${item.tvmazeId}/episodes`);
+      const seasons={}; eps.forEach(e=>{(seasons[e.season]=seasons[e.season]||[]).push(e)});
+      list.innerHTML=Object.keys(seasons).map(sn=>`
+        <div class="pt-2"><div class="font-bold text-sm text-emerald-400">Season ${sn}</div>
+        ${seasons[sn].slice(0,30).map(e=>`
+          <button class="ep w-full text-left flex gap-3 p-2.5 rounded-xl hover:bg-white/5 transition" data-ep="${esc(item.title)} season ${sn} episode ${e.number} trailer">
+            <span class="font-mono text-zinc-500 text-sm w-8 shrink-0">E${e.number}</span>
+            <span class="min-w-0"><span class="block text-sm font-semibold truncate">${esc(e.name)}</span>
+            <span class="block text-xs text-zinc-500">${esc(e.airdate||'')} ${e.rating?.average?'· ★ '+e.rating.average:''}</span></span>
+            <i class="fa-solid fa-play ml-auto text-zinc-500 text-xs mt-1" aria-hidden="true"></i>
+          </button>`).join('')}</div>`).join('');
+      $$('#episode-list .ep').forEach(b=>b.onclick=()=>{stage.innerHTML=ytSearch(b.dataset.ep)});
+    }catch(e){list.innerHTML='<p class="text-sm text-zinc-500">Episodes unavailable right now.</p>'}
+  } else {
+    $('#player-side-title').textContent='About';
+    list.innerHTML=`<a href="${esc(item.source||'#')}" target="_blank" rel="noopener" class="btn-ghost rounded-full px-5 py-2.5 inline-block text-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open source page</a>`;
+  }
+}
+function closePlayer(){
+  const p=$('#player'); p.classList.add('hidden'); p.classList.remove('flex');
+  $('#player-stage').innerHTML=''; document.body.style.overflow='';
+}
+$('#player-back').onclick=closePlayer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});
 
 renderFavs(); renderContinue(); loadRows();
 </script>
