@@ -97,6 +97,7 @@ h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
 <main class="relative max-w-[1400px] mx-auto px-5 -mt-14 pb-20 space-y-12">
   <div class="flex gap-2 overflow-x-auto no-scrollbar py-1" id="chips">
     <button class="chip active" data-go="row-trending"><i class="fa-solid fa-fire" aria-hidden="true"></i> Trending</button>
+    <button class="chip" data-go="row-full"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i> Full Movies</button>
     <button class="chip" data-go="row-series"><i class="fa-solid fa-tv" aria-hidden="true"></i> Series</button>
     <button class="chip" data-go="row-anime"><i class="fa-solid fa-dragon" aria-hidden="true"></i> Anime</button>
     <button class="chip" data-go="row-live"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> Live TV</button>
@@ -116,6 +117,7 @@ h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
   </section>
 
   <section id="row-trending"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-fire text-emerald-400" aria-hidden="true"></i> Trending this week</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="trending"></div></section>
+  <section id="row-full"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-clapperboard text-emerald-400" aria-hidden="true"></i> Watch full movies free</h2><p class="text-sm text-zinc-500 mt-1">Complete films, playing in the SILAX player. Public-domain classics from the Internet Archive.</p><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="full"></div></section>
   <section id="row-series"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-tv text-emerald-400" aria-hidden="true"></i> Popular series</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="series"></div></section>
   <section id="row-anime"><h2 class="display text-2xl font-bold"><i class="fa-solid fa-dragon text-emerald-400" aria-hidden="true"></i> Top anime</h2><div class="row flex gap-4 overflow-x-auto no-scrollbar mt-5 pb-2" data-row="anime"></div></section>
 
@@ -248,6 +250,15 @@ async function loadRows(){
     fillRow('series',shows.slice(20,40).map(showFromTVMaze));
     heroItems=shows.slice(0,5).map(showFromTVMaze); setHero(0); startHero();
   }catch(e){fillRow('trending',[]);fillRow('series',[])}
+
+  try{
+    const f=await getJSON('https://archive.org/advancedsearch.php?q='+encodeURIComponent('collection:feature_films AND year:[1920 TO 1968]')+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=description&sort[]=downloads+desc&rows=40&output=json');
+    const bad=/sex|reefer|madness|porn|adult/i;
+    fillRow('full',f.response.docs.filter(d=>!bad.test(d.title)).slice(0,20).map(d=>({id:'ia'+d.identifier,title:d.title,
+      poster:'https://archive.org/services/img/'+d.identifier,backdrop:'https://archive.org/services/img/'+d.identifier,
+      meta:[d.year,'Full movie'].filter(Boolean).join(' · '),desc:strip(d.description||'').slice(0,400),
+      source:'https://archive.org/details/'+d.identifier,kind:'Full Movie',archiveId:d.identifier})));
+  }catch(e){fillRow('full',[])}
   try{
     const a=await getJSON('https://api.jikan.moe/v4/top/anime?limit=20');
     fillRow('anime',a.data.map(x=>({id:'an'+x.mal_id,title:x.title_english||x.title,poster:x.images?.jpg?.large_image_url||'',
@@ -392,6 +403,12 @@ async function openPlayer(item){
   const stage=$('#player-stage'), list=$('#episode-list');
   list.innerHTML='';
 
+  if(item.archiveId){
+    $('#player-side-title').textContent='Now playing';
+    stage.innerHTML=`<iframe class="w-full h-full" src="https://archive.org/embed/${item.archiveId}?autoplay=1" title="Player" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    list.innerHTML=`<a href="${esc(item.source||'#')}" target="_blank" rel="noopener" class="btn-ghost rounded-full px-5 py-2.5 inline-block text-sm"><i class="fa-solid fa-download" aria-hidden="true"></i> Download / source</a>`;
+    return;
+  }
   if(item.kind==='Music'&&item.preview){
     $('#player-side-title').textContent='Now playing';
     stage.innerHTML=`<div class="w-full h-full grid place-items-center bg-[#101012] p-8 text-center">
